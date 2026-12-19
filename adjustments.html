@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 3: تسويات آخر المدة، المستحقات والمقدمات والإهلاك والمخزون | أساسيات المحاسبة</title>
+<meta name="description" content="قيود التسوية في نهاية الفترة: المصروفات والإيرادات المستحقة والمقدمة، الإهلاك بالقسط الثابت، المخزون وتكلفة المبيعات، مع تمارين تفاعلية.">
+<meta property="og:title" content="الدرس 3: تسويات آخر المدة، المستحقات والمقدمات والإهلاك والمخزون | أساسيات المحاسبة">
+<meta property="og:description" content="قيود التسوية في نهاية الفترة: المصروفات والإيرادات المستحقة والمقدمة، الإهلاك بالقسط الثابت، المخزون وتكلفة المبيعات، مع تمارين تفاعلية.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1f33">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314958a'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>%E2%96%B3</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-lesson="adjustments">
+<a href="#main" class="skip" style="position:absolute;inset-inline-start:-9999px">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark">∆</span><span>أساسيات المحاسبة<small>دليل الخريج لأول شغل</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-label="القائمة">☰ القائمة</button>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="basics.html">الأساسيات</a>
+      <a href="cycle.html">الدورة المحاسبية</a>
+      <a href="adjustments.html" class="active">التسويات</a>
+      <a href="statements.html">القوائم المالية</a>
+      <a href="case-study.html">الحالة العملية</a>
+      <a href="glossary.html">المصطلحات</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> / الدرس 3</div>
+    <h1>تسويات آخر المدة</h1>
+    <p>قبل ما تطلّع القوائم المالية، لازم تتأكد إن كل إيراد وكل مصروف متسجل في الفترة الصح. دي وظيفة قيود التسوية، ودي أهم حاجة هتعملها في إقفال كل شهر.</p>
+  </div>
+</section>
+
+<div class="container lesson-layout">
+  <aside class="toc" data-progress="page">
+    <b>محتوى الدرس</b>
+    <ol>
+      <li><a href="#why">ليه بنعمل تسويات؟</a></li>
+      <li><a href="#prepaid">المصروفات المقدمة</a></li>
+      <li><a href="#accrued-exp">المصروفات المستحقة</a></li>
+      <li><a href="#unearned">الإيرادات المقدمة</a></li>
+      <li><a href="#accrued-rev">الإيرادات المستحقة</a></li>
+      <li><a href="#depreciation">الإهلاك</a></li>
+      <li><a href="#inventory">المخزون وتكلفة المبيعات</a></li>
+      <li><a href="#practice">تمارين الدرس</a></li>
+    </ol>
+    <div class="progress"><i></i></div><span class="progress-label"></span>
+  </aside>
+
+  <article class="content">
+    <h2 id="why">ليه بنعمل تسويات؟</h2>
+    <p>تحت <b>أساس الاستحقاق</b> <span class="en">(Accrual Basis)</span> لازم نطبّق مبدأ <b>مقابلة الإيرادات بالمصروفات</b> <span class="en">(Matching Principle)</span>: مصروفات الفترة تتقابل مع إيرادات نفس الفترة. المشكلة إن توقيت دفع واستلام الفلوس مش دايمًا بيطابق توقيت حدوث المصروف أو تحقق الإيراد.</p>
+    <p>عشان كده في آخر كل فترة بنعمل <b>قيود تسوية</b> <span class="en">(Adjusting Entries)</span>. وأي قيد تسوية بيأثر دايمًا على:</p>
+    <div class="equation" style="font-size:1rem"><span class="box">حساب في قائمة الدخل</span><span class="op">+</span><span class="box">حساب في المركز المالي</span></div>
+    <p>ومعظم التسويات بتقع في 4 أنواع، بالإضافة للإهلاك والمخزون:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th></th><th>الفلوس اتدفعت / اتقبضت قبل</th><th>الفلوس هتتدفع / تتقبض بعد</th></tr></thead>
+      <tbody>
+        <tr><td><b>مصروف</b></td><td>مصروف مقدم <span class="en">Prepaid Expense</span> (أصل)</td><td>مصروف مستحق <span class="en">Accrued Expense</span> (التزام)</td></tr>
+        <tr><td><b>إيراد</b></td><td>إيراد مقدم <span class="en">Unearned Revenue</span> (التزام)</td><td>إيراد مستحق <span class="en">Accrued Revenue</span> (أصل)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="prepaid">1. المصروفات المقدمة <span class="en">Prepaid Expenses</span></h2>
+    <p>مصروف اتدفع مقدمًا لفترة لسه مجتش، زي إيجار أو تأمين لسنة. وقت الدفع بيتسجل كأصل، وفي آخر كل فترة بنحوّل الجزء اللي انتهى لمصروف.</p>
+    <p><b>مثال:</b> يوم 1/10 دفعت الشركة 60,000 ج إيجار مقدم لمدة سنة. في 31/12 عدّى 3 شهور، يعني <span class="num">60,000 × 3 ÷ 12 = 15,000</span> ج بقوا مصروف.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>التاريخ</th><th>البيان</th><th class="num">مدين</th><th class="num">دائن</th></tr></thead>
+      <tbody>
+        <tr><td>1/10</td><td>من حـ/ إيجار مقدم</td><td class="num">60,000</td><td class="num"></td></tr>
+        <tr class="cr-line"><td></td><td>إلى حـ/ البنك</td><td class="num"></td><td class="num">60,000</td></tr>
+        <tr><td>31/12</td><td>من حـ/ مصروف الإيجار</td><td class="num">15,000</td><td class="num"></td></tr>
+        <tr class="cr-line"><td></td><td>إلى حـ/ إيجار مقدم</td><td class="num"></td><td class="num">15,000</td></tr>
+      </tbody>
+    </table></div>
+    <p>في المركز المالي يفضل إيجار مقدم 45,000 ج (أصل متداول)، وفي قائمة الدخل مصروف إيجار 15,000 ج بس.</p>
+
+    <h2 id="accrued-exp">2. المصروفات المستحقة <span class="en">Accrued Expenses</span></h2>
+    <p>مصروف حصل فعلًا في الفترة بس لسه متدفعش، زي مرتبات آخر الشهر اللي بتتصرف أول الشهر الجاي، أو فاتورة كهرباء لسه موصلتش، أو فوائد قرض.</p>
+    <p><b>مثال:</b> مرتبات ديسمبر 45,000 ج هتتصرف يوم 5 يناير.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>التاريخ</th><th>البيان</th><th class="num">مدين</th><th class="num">دائن</th></tr></thead>
+      <tbody>
+        <tr><td>31/12</td><td>من حـ/ مصروف المرتبات</td><td class="num">45,000</td><td class="num"></td></tr>
+        <tr class="cr-line"><td></td><td>إلى حـ/ مرتبات مستحقة</td><td class="num"></td><td class="num">45,000</td></tr>
+        <tr><td>5/1</td><td>من حـ/ مرتبات مستحقة</td><td class="num">45,000</td><td class="num"></td></tr>
+        <tr class="cr-line"><td></td><td>إلى حـ/ البنك</td><td class="num"></td><td class="num">45,000</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="title">في الشغل</span><p>المصروفات المستحقة من أكتر الحاجات اللي بتتنسى في الإقفال. اعمل لنفسك قائمة ثابتة كل شهر: مرتبات، كهرباء ومياه، تليفونات وإنترنت، فوائد القروض، أتعاب مهنية.</p></div>
+
+    <h2 id="unearned">3. الإيرادات المقدمة <span class="en">Unearned Revenue</span></h2>
+    <p>فلوس العميل دفعها قبل ما الشركة تسلّمه البضاعة أو تقدّمله الخدمة. دي <b>التزام</b> مش إيراد، لأن الشركة لسه مديونة للعميل بالخدمة. وبتتحول لإيراد كل ما الشركة تنفّذ جزء.</p>
+    <p><b>مثال:</b> يوم 1/11 استلمت شركة صيانة 30,000 ج مقدم عقد صيانة لمدة 6 شهور. في 31/12 اتنفّذ شهرين = 10,000 ج.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>التاريخ</th><th>البيان</th><th class="num">مدين</th><th class="num">دائن</th></tr></thead>
+      <tbody>
+        <tr><td>1/11</td><td>من حـ/ البنك</td><td class="num">30,000</td><td class="num"></td></tr>
+        <tr class="cr-line"><td></td><td>إلى حـ/ إيرادات مقدمة</td><td class="num"></td><td class="num">30,000</td></tr>
+        <tr><td>31/12</td><td>من حـ/ إيرادات مقدمة</td><td class="num">10,000</td><td class="num"></td></tr>
+        <tr class="cr-line"><td></td><td>إلى حـ/ إيراد خدمات الصيانة</td><td class="num"></td><td class="num">10,000</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="accrued-rev">4. الإيرادات المستحقة <span class="en">Accrued Revenue</span></h2>
+    <p>إيراد اتحقق فعلًا (الخدمة اتقدمت) بس لسه متحصّلش ولا اتعملت بيه فاتورة، زي فوائد وديعة بنكية مستحقة أو خدمة استشارية خلصت آخر الشهر.</p>
+    <p><b>مثال:</b> وديعة 200,000 ج بفايدة 18% سنويًا، الفايدة بتتصرف كل 6 شهور. في آخر الشهر الأول بنسجّل فايدة شهر: <span class="num">200,000 × 18% ÷ 12 = 3,000</span> ج.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>البيان</th><th class="num">مدين</th><th class="num">دائن</th></tr></thead>
+      <tbody>
+        <tr><td>من حـ/ فوائد مستحقة التحصيل</td><td class="num">3,000</td><td class="num"></td></tr>
+        <tr class="cr-line"><td>إلى حـ/ إيراد الفوائد</td><td class="num"></td><td class="num">3,000</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="depreciation">الإهلاك <span class="en">Depreciation</span></h2>
+    <p>الأصول الثابتة <span class="en">(Property, Plant &amp; Equipment)</span> زي العربيات والمكن والأجهزة بتتستخدم كذا سنة. فبدل ما نحمّل تكلفتها كلها مصروف في سنة الشراء، بنوزّعها على عمرها الإنتاجي. التوزيع ده اسمه الإهلاك.</p>
+    <h3>طريقة القسط الثابت <span class="en">Straight-Line Method</span></h3>
+    <div class="equation" style="font-size:1rem"><span class="box">الإهلاك السنوي</span><span class="op">=</span><span class="box">(التكلفة − قيمة الخردة) ÷ العمر الإنتاجي</span></div>
+    <p><b>مثال:</b> عربية نقل تكلفتها 300,000 ج، قيمتها كخردة <span class="en">(Residual Value)</span> بعد 5 سنين 30,000 ج.</p>
+    <p>الإهلاك السنوي = <span class="num">(300,000 − 30,000) ÷ 5 = 54,000</span> ج، يعني 4,500 ج في الشهر.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>البيان</th><th class="num">مدين</th><th class="num">دائن</th></tr></thead>
+      <tbody>
+        <tr><td>من حـ/ مصروف الإهلاك</td><td class="num">54,000</td><td class="num"></td></tr>
+        <tr class="cr-line"><td>إلى حـ/ مجمع إهلاك السيارات</td><td class="num"></td><td class="num">54,000</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>مجمع الإهلاك</b> <span class="en">(Accumulated Depreciation)</span> حساب مقابل للأصل <span class="en">(Contra-Asset)</span> رصيده دائن، وبيتطرح من تكلفة الأصل في المركز المالي. التكلفة ناقص مجمع الإهلاك اسمها <b>صافي القيمة الدفترية</b> <span class="en">(Net Book Value)</span>.</p>
+    <div class="callout warn"><span class="title">نقاط مهمة</span>
+      <ul>
+        <li>الأراضي <b>لا تُهلك</b> لأن عمرها غير محدود.</li>
+        <li>لو الأصل اتشرى في نص السنة، بنحسب إهلاك الشهور اللي اتستخدم فيها بس.</li>
+        <li>في طرق تانية زي <b>القسط المتناقص</b> <span class="en">(Declining Balance)</span> وطريقة <b>وحدات الإنتاج</b>، والشركة بتختار الطريقة اللي بتعكس استهلاك الأصل وتلتزم بيها.</li>
+        <li>الإهلاك الضريبي ممكن يختلف عن الإهلاك المحاسبي حسب قانون الضريبة على الدخل.</li>
+      </ul>
+    </div>
+
+    <h2 id="inventory">المخزون وتكلفة المبيعات</h2>
+    <p>في الشركات التجارية، أكبر مصروف غالبًا هو <b>تكلفة البضاعة المباعة</b> <span class="en">(Cost of Goods Sold – COGS)</span>. وفي نظامين لتسجيل المخزون:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th></th><th>الجرد المستمر <span class="en">Perpetual</span></th><th>الجرد الدوري <span class="en">Periodic</span></th></tr></thead>
+      <tbody>
+        <tr><td>الشراء</td><td>مدين حـ/ المخزون</td><td>مدين حـ/ المشتريات</td></tr>
+        <tr><td>البيع</td><td>قيدين: قيد الإيراد، وقيد تكلفة المبيعات (من حـ/ تكلفة المبيعات إلى حـ/ المخزون)</td><td>قيد الإيراد بس</td></tr>
+        <tr><td>تكلفة المبيعات</td><td>معروفة أول بأول</td><td>بتتحسب آخر المدة بعد الجرد الفعلي</td></tr>
+        <tr><td>مين بيستخدمه</td><td>أغلب الشركات اللي عندها برنامج محاسبي</td><td>المحلات الصغيرة والكتب الدراسية</td></tr>
+      </tbody>
+    </table></div>
+    <h3>معادلة تكلفة المبيعات (الجرد الدوري)</h3>
+    <div class="equation" style="font-size:1rem"><span class="box">مخزون أول المدة</span><span class="op">+</span><span class="box">صافي المشتريات</span><span class="op">−</span><span class="box">مخزون آخر المدة</span><span class="op">=</span><span class="box">تكلفة المبيعات</span></div>
+    <p>وصافي المشتريات = المشتريات + مصاريف النقل للداخل − مردودات ومسموحات المشتريات − الخصم المكتسب.</p>
+    <p><b>مثال:</b> مخزون أول المدة 50,000، مشتريات 400,000، نقل للداخل 8,000، مردودات مشتريات 18,000، ومخزون آخر المدة بعد الجرد 70,000.</p>
+    <p>صافي المشتريات = <span class="num">400,000 + 8,000 − 18,000 = 390,000</span>. تكلفة المبيعات = <span class="num">50,000 + 390,000 − 70,000 = 370,000</span> ج.</p>
+    <h3>تسوية عجز المخزون (في الجرد المستمر)</h3>
+    <p>حتى مع الجرد المستمر، الشركة بتعمل جرد فعلي آخر المدة. لو الرصيد الدفتري 26,000 والجرد الفعلي 25,000، يبقى فيه عجز 1,000 ج (تلف أو سرقة أو خطأ) بيتسوّى كده:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>البيان</th><th class="num">مدين</th><th class="num">دائن</th></tr></thead>
+      <tbody>
+        <tr><td>من حـ/ تكلفة المبيعات (عجز مخزون)</td><td class="num">1,000</td><td class="num"></td></tr>
+        <tr class="cr-line"><td>إلى حـ/ المخزون</td><td class="num"></td><td class="num">1,000</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout key"><span class="title">التكلفة أو صافي القيمة البيعية أيهما أقل</span>
+      <p>معيار المحاسبة المصري رقم (2) "المخزون" بيطلب إن المخزون يتقاس بالتكلفة أو صافي القيمة البيعية <span class="en">(Net Realizable Value)</span> أيهما أقل. لو البضاعة اتقادمت أو سعرها نزل تحت التكلفة، لازم نخفّض قيمتها ونحمّل الفرق على قائمة الدخل.</p>
+    </div>
+
+    <h2 id="practice">تمارين الدرس</h2>
+
+    <div class="exercise" data-id="adjustments-1" data-type="journal" data-title="تمرين 1: تأمين مقدم">
+      <script type="application/json">{"q": "يوم 1/10 دفعت الشركة 36,000 ج قسط تأمين لمدة 12 شهر واتسجل في حساب تأمين مقدم. سجّل قيد التسوية في 31/12.", "accounts": ["مصروف التأمين", "تأمين مقدم", "البنك", "تأمين مستحق", "مجمع الإهلاك"], "entry": [{"account": "مصروف التأمين", "debit": 9000}, {"account": "تأمين مقدم", "credit": 9000}], "explain": "عدّى 3 شهور (أكتوبر ونوفمبر وديسمبر) = 36,000 × 3 ÷ 12 = 9,000 ج بقوا مصروف. الرصيد الباقي في تأمين مقدم 27,000 ج."}</script>
+    </div>
+
+    <div class="exercise" data-id="adjustments-2" data-type="numeric" data-title="تمرين 2: احسب الإهلاك">
+      <script type="application/json">{"q": "اشترت الشركة ماكينة يوم 1/4 بتكلفة 120,000 ج، عمرها الإنتاجي 6 سنين وقيمة الخردة 12,000 ج. الشركة بتستخدم القسط الثابت وسنتها المالية بتنتهي 31/12.", "fields": [{"label": "الإهلاك السنوي الكامل", "answer": 18000}, {"label": "إهلاك السنة الأولى", "answer": 13500}], "explain": "الإهلاك السنوي = (120,000 − 12,000) ÷ 6 = 18,000. السنة الأولى فيها 9 شهور بس (أبريل لديسمبر) = 18,000 × 9 ÷ 12 = 13,500 ج."}</script>
+    </div>
+
+    <div class="exercise" data-id="adjustments-3" data-type="journal" data-title="تمرين 3: كهرباء مستحقة">
+      <script type="application/json">{"q": "فاتورة كهرباء شهر ديسمبر بمبلغ 7,200 ج وصلت يوم 10 يناير. سجّل قيد التسوية في 31/12.", "accounts": ["مصروف الكهرباء", "كهرباء مستحقة", "كهرباء مقدمة", "البنك", "الموردين"], "entry": [{"account": "مصروف الكهرباء", "debit": 7200}, {"account": "كهرباء مستحقة", "credit": 7200}], "explain": "الكهرباء اتستهلكت في ديسمبر، فمصروفها يخص ديسمبر حتى لو الفاتورة جت بعدين. بنسجل مصروف (مدين) والتزام مستحق (دائن)."}</script>
+    </div>
+
+    <div class="exercise" data-id="adjustments-4" data-type="numeric" data-title="تمرين 4: تكلفة المبيعات">
+      <script type="application/json">{"q": "مخزون أول المدة 80,000، مشتريات 350,000، مصاريف نقل للداخل 10,000، ومخزون آخر المدة 95,000. احسب تكلفة المبيعات.", "label": "تكلفة المبيعات", "answer": 345000, "explain": "صافي المشتريات = 350,000 + 10,000 = 360,000. تكلفة المبيعات = 80,000 + 360,000 − 95,000 = 345,000 ج."}</script>
+    </div>
+
+    <div class="exercise" data-id="adjustments-5" data-type="mcq" data-title="تمرين 5: إيراد مقدم">
+      <script type="application/json">{"q": "يوم 1/12 استلمت الشركة 24,000 ج مقدم عقد صيانة لمدة 6 شهور تبدأ من 1/12. كام رصيد الإيرادات المقدمة في المركز المالي يوم 31/12؟", "options": ["24,000 ج", "4,000 ج", "20,000 ج", "صفر، لأن الفلوس اتقبضت خلاص"], "answer": 2, "explain": "الإيراد الشهري = 24,000 ÷ 6 = 4,000. اتحقق شهر واحد (ديسمبر) فبقى إيراد 4,000، والباقي 20,000 لسه التزام على الشركة للعميل."}</script>
+    </div>
+
+    <div class="exercise" data-id="adjustments-6" data-type="match" data-title="تمرين 6: نوع التسوية">
+      <script type="application/json">{"q": "حدد نوع كل حساب ومكانه في المركز المالي:", "itemHeader": "الحساب", "choiceHeader": "النوع", "choices": ["أصل", "التزام", "حساب مقابل للأصل"], "items": [{"label": "إيجار مقدم", "answer": 0}, {"label": "مرتبات مستحقة", "answer": 1}, {"label": "إيرادات مقدمة", "answer": 1}, {"label": "فوائد مستحقة التحصيل", "answer": 0}, {"label": "مجمع الإهلاك", "answer": 2}], "explain": "المقدم من المصروفات والمستحق من الإيرادات أصول. المستحق من المصروفات والمقدم من الإيرادات التزامات. ومجمع الإهلاك بيتطرح من الأصل."}</script>
+    </div>
+
+    <nav class="pager">
+      <a href="cycle.html"><small>الدرس السابق</small>الدورة المحاسبية</a>
+      <a class="next" href="statements.html"><small>الدرس التالي</small>القوائم المالية ←</a>
+    </nav>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div>© 2026 أساسيات المحاسبة · محتوى تعليمي مجاني لخريجي كلية التجارة.</div>
+    <div>الأمثلة للتعلّم فقط، وارجع دائمًا لمعايير المحاسبة المصرية وسياسات شركتك.</div>
+  </div>
+</footer>
+<script src="assets/js/totals.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
