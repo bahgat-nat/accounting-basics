@@ -276,3 +276,19 @@ details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::before { content: "▸"; margin-inline-end: 6px; }
 details[open] > summary::before { content: "▾"; }
+
+/* حسابات الأستاذ: كل حساب في كارت لوحده */
+.taccounts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.taccount { font-size: .98rem; box-shadow: 0 1px 2px rgba(16,42,68,.05); }
+.taccount h5 { font-size: 1.05rem; padding: 10px 14px; background: var(--navy-800); color: #fff; }
+.taccount .t > div { padding: 8px 16px; min-height: 44px; }
+.taccount .t .side { margin: -8px -16px 6px; padding: 4px; font-weight: 600; background: #f1f4f8; }
+.taccount .row { padding: 3px 0; }
+.taccount .bal { margin: 0; padding: 8px 16px; border-top: 1px solid var(--line); background: var(--teal-50); }
+@media (max-width: 560px) {
+  .taccount { font-size: .84rem; }
+  .taccount .t > div { padding: 6px 8px; }
+  .taccount .t .side { margin: -6px -8px 4px; }
+  .taccount .row span:first-child { white-space: nowrap; }
+  .taccount .bal { padding: 8px 10px; }
+}

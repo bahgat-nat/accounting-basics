@@ -128,11 +128,11 @@ def t_accounts(bal):
             continue
         n = net(bal, acc)
         side = "رصيد مدين" if n > 0 else ("رصيد دائن" if n < 0 else "رصيد صفر")
-        col = lambda items: "".join(f"<div class='row'><span>{l}</span><span class='num'>{fmt(a)}</span></div>" for l, a in items)
+        col = lambda items, pre: "".join(f"<div class='row'><span></span><span class='num'>{fmt(a)}</span></div>" for l, a in items)
         out.append(
-            f"<div class='taccount'><h5>حـ/ {acc}</h5><div class='t'><div><div class='side'>مدين</div>{col(ds)}</div>"
-            f"<div><div class='side'>دائن</div>{col(cs)}</div></div>"
-            f"<div style='padding:0 10px 8px'><div class='row bal'><span>{side}</span><span class='num'>{fmt(abs(n))}</span></div></div></div>")
+            f"<div class='taccount'><h5>حـ/ {acc}</h5><div class='t'><div><div class='side'>مدين</div>{col(ds, '')}</div>"
+            f"<div><div class='side'>دائن</div>{col(cs, '')}</div></div>"
+            f"<div><div class='row bal'><span>{side}</span><span class='num'>{fmt(abs(n))}</span></div></div></div>")
     out.append("</div>")
     return "".join(out)
 
@@ -165,7 +165,7 @@ def main():
     txn_rows = []
     for i, (date, desc, lines, expl) in enumerate(TXNS, 1):
         txn_rows.append(f"<tr><td class='num'>{i}</td><td class='num'>{date}</td><td>{desc}</td></tr>")
-        j_entries.append((f"قيد {i}", lines))
+        j_entries.append((date, lines))
     txn_table = ("<div class='table-wrap'><table><thead><tr><th>#</th><th>التاريخ</th><th>العملية</th></tr></thead><tbody>"
                  + "".join(txn_rows) + "</tbody></table></div>")
     journal_exs = []
@@ -187,7 +187,7 @@ def main():
     for k, (title, desc, lines, expl) in enumerate(ADJ, 1):
         n += 1
         adj_exs.append(journal_ex(f"case-{n}", f"تسوية {k}: {title}", desc, lines, expl))
-    bal2 = balances(j_entries + [(f"تسوية {k}", a[2]) for k, a in enumerate(ADJ, 1)])
+    bal2 = balances(j_entries + [("31/1 تسوية", a[2]) for k, a in enumerate(ADJ, 1)])
     tb2, tb2_total = tb_table(bal2)
 
     g = lambda acc: net(bal2, acc)
