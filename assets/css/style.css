@@ -292,3 +292,16 @@ details[open] > summary::before { content: "▾"; }
   .taccount .row span:first-child { white-space: nowrap; }
   .taccount .bal { padding: 8px 10px; }
 }
+
+/* القائمة المنسدلة للدروس */
+.dropdown { position: relative; }
+.dd-btn { background: none; border: none; font: inherit; color: #cfdbe7; padding: 8px 12px; border-radius: 8px; font-size: .95rem; cursor: pointer; }
+.dd-btn:hover, .dropdown.open .dd-btn { background: rgba(255,255,255,.08); color: #fff; }
+.dropdown.active .dd-btn { background: rgba(20,149,138,.25); color: #fff; }
+.dd-menu { display: none; position: absolute; inset-inline-start: 0; top: calc(100% + 6px); min-width: 290px; background: var(--navy-900); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+.dropdown:hover .dd-menu, .dropdown:focus-within .dd-menu, .dropdown.open .dd-menu { display: flex; flex-direction: column; }
+.dd-menu a { padding: 9px 12px; }
+@media (max-width: 960px) {
+  .dropdown .dd-btn { display: none; }
+  .dd-menu, .dropdown:hover .dd-menu { display: flex; flex-direction: column; position: static; min-width: 0; padding: 0; border: none; box-shadow: none; background: none; }
+}

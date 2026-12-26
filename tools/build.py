@@ -11,12 +11,17 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 
-NAV = [
-    ("index", "index.html", "الرئيسية"),
-    ("basics", "basics.html", "الأساسيات"),
-    ("cycle", "cycle.html", "الدورة المحاسبية"),
-    ("adjustments", "adjustments.html", "التسويات"),
-    ("statements", "statements.html", "القوائم المالية"),
+LESSONS = [
+    ("concepts", "concepts.html", "1. الإطار المفاهيمي وأسس القياس"),
+    ("entities", "entities.html", "2. أشكال المنشآت"),
+    ("basics", "basics.html", "3. المعادلة المحاسبية والقيد المزدوج"),
+    ("cycle", "cycle.html", "4. الدورة المحاسبية"),
+    ("cash", "cash.html", "5. النقدية والعُهد والسُّلف"),
+    ("adjustments", "adjustments.html", "6. قيود التسوية"),
+    ("statements", "statements.html", "7. القوائم المالية"),
+    ("standards", "standards.html", "8. المعايير الدولية"),
+]
+NAV_AFTER = [
     ("case", "case-study.html", "الحالة العملية"),
     ("glossary", "glossary.html", "المصطلحات"),
 ]
@@ -39,10 +44,10 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-lesson="{lesson}">
-<a href="#main" class="skip" style="position:absolute;inset-inline-start:-9999px">تخطَّ إلى المحتوى</a>
+<a href="#main" class="skip" style="position:absolute;inset-inline-start:-9999px">الانتقال إلى المحتوى</a>
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html"><span class="brand-mark">∆</span><span>أساسيات المحاسبة<small>دليل الخريج لأول شغل</small></span></a>
+    <a class="brand" href="index.html"><span class="brand-mark">∆</span><span>أساسيات المحاسبة<small>مرجع المحاسب المبتدئ</small></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-label="القائمة">☰ القائمة</button>
     <nav class="nav" aria-label="القائمة الرئيسية">
 {nav}
@@ -54,8 +59,8 @@ TEMPLATE = """<!DOCTYPE html>
 </main>
 <footer class="site-footer">
   <div class="container">
-    <div>© {year} أساسيات المحاسبة · محتوى تعليمي مجاني لخريجي كلية التجارة.</div>
-    <div>الأمثلة للتعلّم فقط، وارجع دائمًا لمعايير المحاسبة المصرية وسياسات شركتك.</div>
+    <div>© {year} أساسيات المحاسبة · محتوى تعليمي مجاني للمحاسبين حديثي التخرج.</div>
+    <div>الأمثلة لأغراض تعليمية، ويُرجع في التطبيق إلى المعايير الدولية للتقرير المالي المعتمدة والسياسات المحاسبية للمنشأة.</div>
   </div>
 </footer>
 <script src="assets/js/totals.js"></script>
@@ -78,11 +83,15 @@ def build():
         lesson = meta.get("lesson", "")
         if lesson:
             totals[lesson] = len(re.findall(r'class="exercise"[^>]*data-id="', body))
-        active = ' class="active"'
-        nav = "\n".join(
-            '      <a href="%s"%s>%s</a>' % (href, active if key == meta.get("nav") else "", label)
-            for key, href, label in NAV
-        )
+        cur = meta.get("nav")
+        act = lambda key: ' class="active"' if key == cur else ""
+        in_lessons = any(k == cur for k, _, _ in LESSONS)
+        items = ['      <a href="index.html"%s>الرئيسية</a>' % act("index")]
+        items.append('      <div class="dropdown%s"><button type="button" class="dd-btn" aria-expanded="false">الدروس ▾</button><div class="dd-menu">' % (" active" if in_lessons else ""))
+        items += ['        <a href="%s"%s>%s</a>' % (h, act(k), l) for k, h, l in LESSONS]
+        items.append("      </div></div>")
+        items += ['      <a href="%s"%s>%s</a>' % (h, act(k), l) for k, h, l in NAV_AFTER]
+        nav = "\n".join(items)
         html = TEMPLATE.format(
             title=meta["title"], desc=meta["desc"], lesson=lesson, nav=nav, body=body.strip(), year=2026
         )

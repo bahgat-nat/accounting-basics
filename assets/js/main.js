@@ -41,6 +41,15 @@
   /* ---------- القائمة على الموبايل ---------- */
   var menuBtn = document.querySelector(".menu-btn");
   var nav = document.querySelector(".nav");
+  document.querySelectorAll(".dd-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = b.parentNode.classList.toggle("open");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll(".dropdown.open").forEach(function (d) { if (!d.contains(e.target)) d.classList.remove("open"); });
+  });
   if (menuBtn && nav) {
     menuBtn.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
@@ -70,7 +79,7 @@
     var feedback = el("div", { class: "feedback", role: "status", "aria-live": "polite" });
     var actions = el("div", { class: "ex-actions" });
     var checkBtn = el("button", { class: "btn btn-primary btn-small", type: "button" }, "تحقق من الإجابة");
-    var showBtn = el("button", { class: "btn btn-outline btn-small", type: "button" }, "اعرض الحل");
+    var showBtn = el("button", { class: "btn btn-outline btn-small", type: "button" }, "عرض الحل");
     var resetBtn = el("button", { class: "btn btn-outline btn-small", type: "button" }, "إعادة المحاولة");
     actions.appendChild(checkBtn);
     actions.appendChild(showBtn);
@@ -95,12 +104,12 @@
 
     checkBtn.addEventListener("click", function () {
       var r = api.check();
-      if (r === null) { say("info", "من فضلك أكمل الإجابة الأول."); return; }
+      if (r === null) { say("info", "يُرجى استكمال الإجابة أولًا."); return; }
       if (r === true) {
-        if (revealed) { say("info", "<b>ده الحل الصحيح.</b> اضغط \"إعادة المحاولة\" وجرّب تحله بنفسك عشان يتحسب في تقدمك." + explain); return; }
-        say("ok", "<b>إجابة صحيحة 👏</b>" + explain); markSolved();
+        if (revealed) { say("info", "<b>هذا هو الحل الصحيح.</b> اضغط \"إعادة المحاولة\" وحل التمرين بنفسك ليُحتسب ضمن تقدمك." + explain); return; }
+        say("ok", "<b>إجابة صحيحة.</b>" + explain); markSolved();
       }
-      else { say("bad", "<b>مش مظبوطة لسه.</b> " + (typeof r === "string" ? r : "راجع الأجزاء المعلّمة بالأحمر وحاول تاني.")); }
+      else { say("bad", "<b>الإجابة غير صحيحة.</b> " + (typeof r === "string" ? r : "راجع الأجزاء المظللة باللون الأحمر وأعد المحاولة.")); }
     });
     var revealed = false;
     showBtn.addEventListener("click", function () {
@@ -138,7 +147,7 @@
           clear();
           var i = Number(sel.value);
           labels[i].classList.add(i === cfg.answer ? "correct" : "wrong");
-          return i === cfg.answer ? true : (cfg.hint || "فكّر فيها تاني.");
+          return i === cfg.answer ? true : (cfg.hint || "راجع المفهوم وأعد المحاولة.");
         },
         reveal: function () {
           clear();
@@ -158,7 +167,7 @@
         row.appendChild(el("label", { style: "min-width:180px" }, f.label));
         var inp = el("input", { class: "ex-input num-in", inputmode: "decimal", placeholder: "0", "aria-label": f.label.replace(/<[^>]+>/g, "") });
         row.appendChild(inp);
-        row.appendChild(el("span", { class: "en" }, cfg.unit || "ج.م"));
+        row.appendChild(el("span", { class: "en" }, cfg.unit || "ر.س"));
         body.appendChild(row);
         return inp;
       });
@@ -218,7 +227,7 @@
             if (!ok) { all = false; wrong++; }
           });
           if (empty) return null;
-          return all ? true : ("عندك " + wrong + " " + (wrong === 1 ? "اختيار غلط" : "اختيارات غلط") + " معلّمة بالأحمر.");
+          return all ? true : ("عدد الاختيارات غير الصحيحة: " + wrong + "، وهي مظللة باللون الأحمر.");
         },
         reveal: function () {
           selects.forEach(function (s, i) { s.value = String(cfg.items[i].answer); s.classList.remove("is-bad"); s.classList.add("is-ok"); });
@@ -245,7 +254,7 @@
       body.appendChild(tw);
       var addBtn = el("button", { class: "btn btn-outline btn-small", type: "button" }, "+ إضافة سطر");
       body.appendChild(addBtn);
-      body.appendChild(el("div", { class: "je-hint" }, "اختر الحساب واكتب المبلغ في خانة المدين أو الدائن فقط. القيد لازم يكون متوازن."));
+      body.appendChild(el("div", { class: "je-hint" }, "اختر الحساب وأدخل المبلغ في خانة المدين أو الدائن فقط، مع مراعاة توازن القيد."));
 
       function addRow(acc, d, c) {
         var tr = el("tr");
@@ -299,10 +308,10 @@
           var got = {}, d = 0, c = 0, problem = null;
           rs.forEach(function (r) {
             [r.s, r.d, r.c].forEach(function (x) { x.classList.remove("is-ok", "is-bad"); });
-            if (!r.acc) { problem = "في سطر فيه مبلغ من غير حساب."; r.s.classList.add("is-bad"); return; }
+            if (!r.acc) { problem = "يوجد سطر به مبلغ دون تحديد الحساب."; r.s.classList.add("is-bad"); return; }
             var dv = isNaN(r.dv) ? 0 : r.dv, cv = isNaN(r.cv) ? 0 : r.cv;
-            if (dv && cv) { problem = "السطر الواحد يكون مدين أو دائن، مش الاتنين."; }
-            if (!dv && !cv) { problem = "في حساب من غير مبلغ."; }
+            if (dv && cv) { problem = "يكون السطر الواحد مدينًا أو دائنًا، ولا يجمع بين الطرفين."; }
+            if (!dv && !cv) { problem = "يوجد حساب دون مبلغ."; }
             d += dv; c += cv;
             got[r.acc] = (got[r.acc] || 0) + dv - cv;
           });
@@ -312,12 +321,12 @@
             var ok = expected.hasOwnProperty(r.acc) && Math.abs(got[r.acc] - expected[r.acc]) < 0.5;
             r.s.classList.add(ok ? "is-ok" : "is-bad");
           });
-          if (Math.abs(d - c) > 0.5) return "القيد مش متوازن: إجمالي المدين <span class='num'>" + fmt(d) + "</span> والدائن <span class='num'>" + fmt(c) + "</span>. أي قيد صحيح لازم المدين = الدائن.";
+          if (Math.abs(d - c) > 0.5) return "القيد غير متوازن: إجمالي المدين <span class='num'>" + fmt(d) + "</span> والدائن <span class='num'>" + fmt(c) + "</span>. يجب أن يتساوى الطرفان في كل قيد.";
           var keys = Object.keys(expected).concat(Object.keys(got));
           for (var i = 0; i < keys.length; i++) {
             var k = keys[i];
             if (Math.abs((got[k] || 0) - (expected[k] || 0)) > 0.5) {
-              return "القيد متوازن، بس فيه حساب أو مبلغ أو طرف (مدين/دائن) مش صح. راجع السطور المعلّمة بالأحمر.";
+              return "القيد متوازن، لكن يوجد خطأ في أحد الحسابات أو المبالغ أو في تحديد الطرف المدين والدائن. راجع السطور المظللة باللون الأحمر.";
             }
           }
           return true;
@@ -356,7 +365,7 @@
       var bar = node.querySelector(".progress > i");
       var label = node.querySelector(".progress-label");
       if (bar) bar.style.width = pct + "%";
-      if (label) label.textContent = "حلّيت " + done + " من " + total + " تمرين";
+      if (label) label.textContent = "أنجزت " + done + " من " + total + " تمرينًا";
     });
     var all = document.querySelector("[data-progress-all]");
     if (all) {
